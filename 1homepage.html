@@ -438,10 +438,12 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const avatarImg = document.getElementById('avatarImg');
-            const currentMonth = new Date().getMonth(); // 0 = Jan, 9 = Oct, 10 = Nov, 11 = Dec
+            const currentMonth = new Date().getMonth(); // 0 = Jan, 2 = Mar, 3 = Apr, 9 = Oct, 10 = Nov, 11 = Dec
 
             if (avatarImg) {
-                if (currentMonth === 9) {
+                if (currentMonth === 2 || currentMonth === 3) {
+                    avatarImg.src = 'images/bunnyvox.png';
+                } else if (currentMonth === 9) {
                     avatarImg.src = 'images/hallowvox.png';
                 } else if (currentMonth === 10 || currentMonth === 11) {
                     avatarImg.src = 'images/santavox.png';
