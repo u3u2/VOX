@@ -275,7 +275,7 @@
         <div class="sidebar">
             <div class="username-box">You</div>
             <div class="avatar-box">
-                <img src="https://www.image2url.com/r2/default/images/1790704186342-eb10c5d5-347d-407b-957c-018f526cd998.png" alt="User Avatar">
+                <img id="avatarImg" src="images/normalvox.png" alt="User Avatar">
             </div>
         </div>
 
@@ -437,6 +437,15 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const avatarImg = document.getElementById('avatarImg');
+            const currentMonth = new Date().getMonth(); // 0 = Jan ... 10 = Nov, 11 = Dec
+
+            if (avatarImg) {
+                avatarImg.src = (currentMonth === 10 || currentMonth === 11)
+                    ? 'images/santavox.png'
+                    : 'images/normalvox.png';
+            }
+
             const modal = document.getElementById('gameModal');
             const modalThumb = document.getElementById('modalGameThumb');
             const modalPlayLink = document.getElementById('modalPlayLink');
