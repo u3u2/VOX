@@ -438,12 +438,16 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const avatarImg = document.getElementById('avatarImg');
-            const currentMonth = new Date().getMonth(); // 0 = Jan ... 10 = Nov, 11 = Dec
+            const currentMonth = new Date().getMonth(); // 0 = Jan, 9 = Oct, 10 = Nov, 11 = Dec
 
             if (avatarImg) {
-                avatarImg.src = (currentMonth === 10 || currentMonth === 11)
-                    ? 'images/santavox.png'
-                    : 'images/normalvox.png';
+                if (currentMonth === 9) {
+                    avatarImg.src = 'images/hallowvox.png';
+                } else if (currentMonth === 10 || currentMonth === 11) {
+                    avatarImg.src = 'images/santavox.png';
+                } else {
+                    avatarImg.src = 'images/normalvox.png';
+                }
             }
 
             const modal = document.getElementById('gameModal');
